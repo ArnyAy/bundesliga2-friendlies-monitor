@@ -1,0 +1,96 @@
+{
+  "season": "2026/27",
+  "league": "2. Bundesliga",
+  "clubs": [
+    {
+      "name": "Hertha BSC",
+      "aliases": ["Hertha", "Hertha Berlin", "BSC"],
+      "domain": "herthabsc.com"
+    },
+    {
+      "name": "1. FC Magdeburg",
+      "aliases": ["FC Magdeburg", "Magdeburg", "FCM"],
+      "domain": "1.fc-magdeburg.de"
+    },
+    {
+      "name": "1. FC Kaiserslautern",
+      "aliases": ["FC Kaiserslautern", "Kaiserslautern", "FCK", "Lautern"],
+      "domain": "fck.de"
+    },
+    {
+      "name": "1. FC Nürnberg",
+      "aliases": ["FC Nürnberg", "Nürnberg", "FCN", "Club"],
+      "domain": "fcn.de"
+    },
+    {
+      "name": "VfL Wolfsburg",
+      "aliases": ["Wolfsburg", "VfL"],
+      "domain": "vfl-wolfsburg.de"
+    },
+    {
+      "name": "VfL Bochum",
+      "aliases": ["Bochum", "VfL Bochum 1848"],
+      "domain": "vfl-bochum.de"
+    },
+    {
+      "name": "Arminia Bielefeld",
+      "aliases": ["DSC Arminia Bielefeld", "Bielefeld", "Arminia"],
+      "domain": "arminia.de"
+    },
+    {
+      "name": "1. FC Heidenheim",
+      "aliases": ["FC Heidenheim", "Heidenheim", "FCH"],
+      "domain": "fc-heidenheim.de"
+    },
+    {
+      "name": "Hannover 96",
+      "aliases": ["Hannover", "H96", "96"],
+      "domain": "hannover96.de"
+    },
+    {
+      "name": "FC St. Pauli",
+      "aliases": ["St. Pauli", "Sankt Pauli", "FCSP"],
+      "domain": "fcstpauli.com"
+    },
+    {
+      "name": "Dynamo Dresden",
+      "aliases": ["SG Dynamo Dresden", "Dresden", "SGD"],
+      "domain": "dynamo-dresden.de"
+    },
+    {
+      "name": "Eintracht Braunschweig",
+      "aliases": ["Braunschweig", "BTSV"],
+      "domain": "eintracht.com"
+    },
+    {
+      "name": "SV Darmstadt 98",
+      "aliases": ["Darmstadt 98", "Darmstadt", "SVD"],
+      "domain": "sv98.de"
+    },
+    {
+      "name": "Holstein Kiel",
+      "aliases": ["KSV Holstein", "Kiel"],
+      "domain": "holstein-kiel.de"
+    },
+    {
+      "name": "Energie Cottbus",
+      "aliases": ["FC Energie Cottbus", "Cottbus", "FCE"],
+      "domain": "fcenergie.de"
+    },
+    {
+      "name": "SpVgg Greuther Fürth",
+      "aliases": ["Greuther Fürth", "Fürth", "Kleeblatt"],
+      "domain": "sgf1903.de"
+    },
+    {
+      "name": "VfL Osnabrück",
+      "aliases": ["Osnabrück"],
+      "domain": "vfl.de"
+    },
+    {
+      "name": "Karlsruher SC",
+      "aliases": ["Karlsruhe", "KSC"],
+      "domain": "ksc.de"
+    }
+  ]
+}
