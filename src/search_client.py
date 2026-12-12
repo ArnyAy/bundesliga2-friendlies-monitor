@@ -14,8 +14,8 @@ from src.config import Club
 
 logger = logging.getLogger(__name__)
 
-FIRECRAWL_SEARCH_URL = "https://api.firecrawl.dev/v1/search"
-FIRECRAWL_SCRAPE_URL = "https://api.firecrawl.dev/v1/scrape"
+FIRECRAWL_SEARCH_URL = "https://api.firecrawl.dev/v2/search"
+FIRECRAWL_SCRAPE_URL = "https://api.firecrawl.dev/v2/scrape"
 
 FRIENDLY_TERMS_DE = "(Testspiel OR Freundschaftsspiel OR Vorbereitungsspiel OR Winterfahrplan OR Sommerfahrplan)"
 
@@ -96,7 +96,7 @@ def search_sources(
         payload = {
             "query": query,
             "limit": limit_per_query,
-            "lang": "de",
+            "country": "DE",
             "tbs": "qdr:w",  # Prioritize last 7 days to keep results fresh
             "scrapeOptions": {
                 "formats": ["markdown"],
@@ -104,12 +104,15 @@ def search_sources(
             },
         }
         try:
-            data = _post_with_retry(FIRECRAWL_SEARCH_URL, headers, payload)
+            resp_json = _post_with_retry(FIRECRAWL_SEARCH_URL, headers, payload)
         except Exception as exc:
             logger.error("Search failed for query %r: %s", query, exc)
             continue
 
-        for item in data.get("data", []):
+        raw_data = resp_json.get("data", {})
+        items = raw_data.get("web", []) if isinstance(raw_data, dict) else raw_data
+
+        for item in items:
             url = (item.get("url") or "").strip()
             if not url or url in seen_urls:
                 continue
