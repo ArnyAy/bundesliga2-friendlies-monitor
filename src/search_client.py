@@ -54,10 +54,11 @@ def _post_with_retry(
 def build_queries(clubs: list[Club], now: datetime, search_mode: str = "grouped") -> list[str]:
     """Build German & multilingual search queries covering all clubs and key aggregators."""
     year = now.year
+    fussball_clubs = " OR ".join(f'"{c.name}"' for c in clubs[:6])
     queries = [
         f'"2. Bundesliga" {FRIENDLY_TERMS_DE} {year}',
         f'site:kicker.de "2. Bundesliga" (Testspiel OR Freundschaftsspiel OR Winterfahrplan OR Sommerfahrplan)',
-        f'site:fussball.de (Testspiel OR Freundschaftsspiel) ({ " OR ".join(f\'"{c.name}"\' for c in clubs[:6]) })',
+        f"site:fussball.de (Testspiel OR Freundschaftsspiel) ({fussball_clubs})",
         f'"2. Bundesliga" (Testspiel OR Freundschaftsspiel) (abgesagt OR verlegt OR "unter Ausschluss") {year}',
     ]
 
