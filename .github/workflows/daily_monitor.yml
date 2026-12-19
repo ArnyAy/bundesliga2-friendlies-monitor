@@ -33,7 +33,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TIMEZONE: Asia/Yerevan
-          SEARCH_MODE: grouped
+          SEARCH_MODE: per_club
         run: python -m src.main
 
       - name: Commit updated match table
