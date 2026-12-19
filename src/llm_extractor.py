@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
@@ -85,8 +86,31 @@ DOCUMENTS:
 """
 
 
-def _call_gemini(api_key: str, model: str, prompt: str) -> dict[str, Any]:
-    url = f"{GEMINI_API_BASE}/{model}:generateContent?key={api_key}"
+def _discover_flash_model(api_key: str) -> str | None:
+    """Query Gemini API for an active Flash model supporting generateContent."""
+    resp = requests.get(f"{GEMINI_API_BASE}?key={api_key}", timeout=30)
+    resp.raise_for_status()
+    models = resp.json().get("models", [])
+    candidates: list[str] = []
+    for m in models:
+        name = m.get("name", "").removeprefix("models/")
+        methods = m.get("supportedGenerationMethods", [])
+        if "generateContent" in methods and "gemini" in name.lower():
+            candidates.append(name)
+
+    for preferred in ("gemini-flash-latest",):
+        if preferred in candidates:
+            return preferred
+
+    flash_models = [c for c in candidates if "flash" in c.lower() and "lite" not in c.lower()]
+    if flash_models:
+        return sorted(flash_models)[-1]
+    return candidates[0] if candidates else None
+
+
+def _call_gemini(api_key: str, model: str, prompt: str) -> tuple[dict[str, Any], str]:
+    """Call Gemini generateContent with automatic 404 model discovery and 429 retry."""
+    active_model = model
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -94,11 +118,28 @@ def _call_gemini(api_key: str, model: str, prompt: str) -> dict[str, Any]:
             "responseMimeType": "application/json",
         },
     }
-    resp = requests.post(url, json=payload, timeout=90)
+
+    for attempt in range(4):
+        url = f"{GEMINI_API_BASE}/{active_model}:generateContent?key={api_key}"
+        resp = requests.post(url, json=payload, timeout=90)
+        if resp.status_code == 404:
+            discovered = _discover_flash_model(api_key)
+            if discovered and discovered != active_model:
+                logger.warning("Model %s returned 404; switching to %s", active_model, discovered)
+                active_model = discovered
+                continue
+        if resp.status_code == 429 or resp.status_code >= 500:
+            wait = 2 ** (attempt + 2)
+            logger.warning("Gemini HTTP %s, retrying in %ss...", resp.status_code, wait)
+            time.sleep(wait)
+            continue
+        resp.raise_for_status()
+        data = resp.json()
+        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        return json.loads(text), active_model
+
     resp.raise_for_status()
-    data = resp.json()
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text)
+    return {}, active_model
 
 
 def extract_matches(
@@ -115,12 +156,13 @@ def extract_matches(
 
     today_str = now.strftime("%Y-%m-%d")
     extracted: list[ExtractedMatch] = []
+    active_model = model
 
     for i in range(0, len(docs), batch_size):
         batch = docs[i : i + batch_size]
         prompt = _build_extraction_prompt(clubs, batch, today_str)
         try:
-            result = _call_gemini(api_key, model, prompt)
+            result, active_model = _call_gemini(api_key, active_model, prompt)
         except Exception as exc:
             logger.error("Gemini extraction failed on batch %s: %s", i // batch_size + 1, exc)
             continue
