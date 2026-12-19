@@ -54,7 +54,7 @@ def load_settings() -> Settings:
     return Settings(
         firecrawl_api_key=firecrawl_key,
         gemini_api_key=gemini_key,
-        gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash",
+        gemini_model=os.getenv("GEMINI_MODEL", "gemini-flash-latest").strip() or "gemini-flash-latest",
         telegram_bot_token=os.getenv("TELEGRAM_BOT_TOKEN", "").strip() or None,
         telegram_chat_id=os.getenv("TELEGRAM_CHAT_ID", "").strip() or None,
         timezone=ZoneInfo(tz_name),
