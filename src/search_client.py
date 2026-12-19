@@ -51,26 +51,26 @@ def _post_with_retry(
     return {}
 
 
-def build_queries(clubs: list[Club], now: datetime, search_mode: str = "grouped") -> list[str]:
-    """Build German & multilingual search queries covering all clubs and key aggregators."""
-    year_filter = f"({now.year} OR {now.year + 1})" if now.month >= 11 else str(now.year)
-    fussball_clubs = " OR ".join(f'"{c.name}"' for c in clubs[:6])
+def build_queries(clubs: list[Club], now: datetime, search_mode: str = "per_club") -> list[str]:
+    """Build concise, high-recall German search queries for 2. Bundesliga friendlies."""
+    target_year = now.year + 1 if now.month >= 11 else now.year
+    season_plan = "Winterfahrplan" if now.month in (11, 12, 1, 2) else "Sommerfahrplan"
+
     queries = [
-        f'"2. Bundesliga" {FRIENDLY_TERMS_DE} {year_filter}',
-        f'site:kicker.de "2. Bundesliga" (Testspiel OR Freundschaftsspiel OR Winterfahrplan OR Sommerfahrplan)',
-        f"site:fussball.de (Testspiel OR Freundschaftsspiel) ({fussball_clubs})",
-        f'"2. Bundesliga" (Testspiel OR Freundschaftsspiel) (abgesagt OR verlegt OR "unter Ausschluss") {year_filter}',
+        f'"2. Bundesliga" Testspiel {target_year}',
+        f'"2. Bundesliga" {season_plan} {target_year}',
+        f'site:kicker.de "2. Bundesliga" Testspiel {target_year}',
+        f'"2. Bundesliga" Testspiel abgesagt OR verlegt {target_year}',
     ]
 
-    if search_mode == "per_club":
-        for club in clubs:
-            queries.append(f'"{club.name}" {FRIENDLY_TERMS_DE} {year_filter}')
-    else:
-        # Group clubs in batches of 3 to cover all 18 clubs in 6 queries.
+    if search_mode == "grouped":
         for i in range(0, len(clubs), 3):
             batch = clubs[i : i + 3]
             names_or = " OR ".join(f'"{c.name}"' for c in batch)
-            queries.append(f"({names_or}) {FRIENDLY_TERMS_DE} {year_filter}")
+            queries.append(f"({names_or}) Testspiel {target_year}")
+    else:
+        for club in clubs:
+            queries.append(f'"{club.name}" (Testspiel OR {season_plan}) {target_year}')
 
     return queries
 
@@ -79,8 +79,8 @@ def search_sources(
     api_key: str,
     clubs: list[Club],
     now: datetime,
-    search_mode: str = "grouped",
-    limit_per_query: int = 6,
+    search_mode: str = "per_club",
+    limit_per_query: int = 8,
 ) -> list[SearchDocument]:
     """Run Firecrawl searches and deduplicate returned documents by URL."""
     headers = {
