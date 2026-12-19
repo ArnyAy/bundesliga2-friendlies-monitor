@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T16:21:05+04:00",
+  "updated_at": "2026-12-19T16:53:02+04:00",
   "matches": [
     {
       "match_id": "2027-01-06::eintracht braunschweig::sv waldhof mannheim",
@@ -13,7 +13,7 @@
       "source_url": "https://www.eintracht.com/news/artikel/inklusive-doppelspieltag-alle-testspiele-im-trainingslager-stehen-fest",
       "source_name": "eintracht.com",
       "notes": "Тренировочный сбор в Белеке",
-      "change_flag": "NEW",
+      "change_flag": "CONFIRMED",
       "last_seen": "2026-12-19T16:21:05+04:00"
     },
     {
@@ -28,7 +28,7 @@
       "source_url": "https://www.sv98.de/news/",
       "source_name": "sv98.de",
       "notes": "",
-      "change_flag": "NEW",
+      "change_flag": "CONFIRMED",
       "last_seen": "2026-12-19T16:21:05+04:00"
     },
     {
@@ -43,7 +43,7 @@
       "source_url": "https://www.fch.de/news/winterfahrplan-trainingsstart-am-3-januar-zwei-testspiele.html",
       "source_name": "fch.de",
       "notes": "Матч пройдет в формате 120 минут",
-      "change_flag": "NEW",
+      "change_flag": "CONFIRMED",
       "last_seen": "2026-12-19T16:21:05+04:00"
     },
     {
@@ -58,7 +58,7 @@
       "source_url": "https://www.eintracht.com/news/artikel/inklusive-doppelspieltag-alle-testspiele-im-trainingslager-stehen-fest",
       "source_name": "eintracht.com",
       "notes": "Тренировочный сбор в Белеке",
-      "change_flag": "NEW",
+      "change_flag": "CONFIRMED",
       "last_seen": "2026-12-19T16:21:05+04:00"
     },
     {
@@ -73,7 +73,7 @@
       "source_url": "https://www.lask.at/de/m/matches/pros/testspiel/wintervorbereitung-2027",
       "source_name": "lask.at",
       "notes": "",
-      "change_flag": "NEW",
+      "change_flag": "CONFIRMED",
       "last_seen": "2026-12-19T16:21:05+04:00"
     },
     {
@@ -88,7 +88,7 @@
       "source_url": "https://www.eintracht.com/news/artikel/inklusive-doppelspieltag-alle-testspiele-im-trainingslager-stehen-fest",
       "source_name": "eintracht.com",
       "notes": "Тренировочный сбор в Белеке",
-      "change_flag": "NEW",
+      "change_flag": "CONFIRMED",
       "last_seen": "2026-12-19T16:21:05+04:00"
     },
     {
@@ -103,7 +103,7 @@
       "source_url": "https://www.fcstpauli.com/news/kurz-und-knackig-dezember-2026",
       "source_name": "fcstpauli.com",
       "notes": "",
-      "change_flag": "NEW",
+      "change_flag": "CONFIRMED",
       "last_seen": "2026-12-19T16:21:05+04:00"
     },
     {
@@ -118,7 +118,7 @@
       "source_url": "https://www.volksstimme.de/live/fussball/fcm-msv-duisburg-live-stream-testspiel-belek-trainingslager-4373874",
       "source_name": "volksstimme.de",
       "notes": "Матч на сборе в Белеке, точное время начала не объявлено",
-      "change_flag": "NEW",
+      "change_flag": "CONFIRMED",
       "last_seen": "2026-12-19T16:21:05+04:00"
     },
     {
@@ -133,7 +133,7 @@
       "source_url": "https://www.tag24.de/sport/fussball/verein/energie-cottbus/energie-cottbus-blog-drei-clubs-jagen-durchstarter-lukas-michelbrink-3489057",
       "source_name": "tag24.de",
       "notes": "Планируется двойной матч (2x90 минут)",
-      "change_flag": "NEW",
+      "change_flag": "CONFIRMED",
       "last_seen": "2026-12-19T16:21:05+04:00"
     }
   ]
