@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T18:44:15+04:00",
+  "updated_at": "2026-12-23T18:33:22+04:00",
   "matches": [
     {
       "match_id": "2027-01-06::eintracht braunschweig::sv waldhof mannheim",
@@ -23,13 +23,13 @@
       "away_team": "FC Zürich",
       "kickoff_berlin": "15:00",
       "kickoff_yerevan": "18:00",
-      "venue": "Merck-Stadion am Böllenfalltor",
+      "venue": "Merck-Stadion am Böllenfalltor, Darmstadt",
       "status": "scheduled",
-      "source_url": "https://www.sv98.de/news/",
+      "source_url": "https://www.sv98.de/mitglieder-vvk-heimspiel-gegen-dynamo-dresden/",
       "source_name": "sv98.de",
       "notes": "",
-      "change_flag": "CONFIRMED",
-      "last_seen": "2026-12-19T16:21:05+04:00"
+      "change_flag": "UPDATED",
+      "last_seen": "2026-12-23T18:33:22+04:00"
     },
     {
       "match_id": "2027-01-09::arminia bielefeld::f c hansa rostock",
