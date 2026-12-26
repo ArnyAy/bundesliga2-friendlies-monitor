@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T18:27:10+04:00",
+  "updated_at": "2026-12-26T17:54:37+04:00",
   "matches": [
     {
       "match_id": "2027-01-06::eintracht braunschweig::sv waldhof mannheim",
@@ -43,7 +43,7 @@
       "source_url": "https://www.fcenergie.de/news/xxl-test-beim-club.html",
       "source_name": "fcenergie.de",
       "notes": "Закрытый матч без зрителей (формат 2x90 минут / 4x45 минут)",
-      "change_flag": "UPDATED",
+      "change_flag": "CONFIRMED",
       "last_seen": "2026-12-25T18:27:10+04:00"
     },
     {
