@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T18:08:34+04:00",
+  "updated_at": "2026-12-28T21:25:23+04:00",
   "matches": [
     {
       "match_id": "2027-01-06::eintracht braunschweig::sv waldhof mannheim",
@@ -38,13 +38,13 @@
       "away_team": "Energie Cottbus",
       "kickoff_berlin": "11:00",
       "kickoff_yerevan": "14:00",
-      "venue": "Herzogenaurach (adidas-Gelände)",
+      "venue": "Herzogenaurach",
       "status": "closed_doors",
-      "source_url": "https://www.fcenergie.de/news/xxl-test-beim-club.html",
-      "source_name": "fcenergie.de",
-      "notes": "Закрытый матч без зрителей (формат 2x90 минут / 4x45 минут)",
-      "change_flag": "CONFIRMED",
-      "last_seen": "2026-12-25T18:27:10+04:00"
+      "source_url": "https://www.fussballnationalmannschaft.net/1-fc-nuernberg-trainingslager-2027-herzogenaurach-cottbus-hertha-123361093.html",
+      "source_name": "fussballnationalmannschaft.net",
+      "notes": "Закрытый матч (без зрителей и прямой трансляции)",
+      "change_flag": "UPDATED",
+      "last_seen": "2026-12-28T21:25:23+04:00"
     },
     {
       "match_id": "2027-01-09::arminia bielefeld::f c hansa rostock",
@@ -134,7 +134,7 @@
       "source_name": "volksstimme.de",
       "notes": "Матч на сборе в Белеке, точное время начала не объявлено",
       "change_flag": "CONFIRMED",
-      "last_seen": "2026-12-19T16:21:05+04:00"
+      "last_seen": "2026-12-28T21:25:23+04:00"
     }
   ]
 }
